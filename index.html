@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>노이안 | PROFILE SYSTEM</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+/* =========================================================
+   BASE
+========================================================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Pretendard","Noto Sans KR",sans-serif;
+}
+
+body{
+background: radial-gradient(circle at top,#1a1a1a,#050505);
+color:#eaeaea;
+overflow-x:hidden;
+}
+
+/* =========================================================
+   BACKGROUND ORBS (PURE WHITE)
+========================================================= */
+.background{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.circle{
+position:absolute;
+border:2px solid #ffffff;
+border-radius:50%;
+opacity:0.85;
+animation: float 18s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0) scale(0.8);opacity:0.2;}
+50%{opacity:0.9;}
+100%{transform:translateY(-1200px) scale(1.1);opacity:0;}
+}
+
+/* =========================================================
+   HERO SYSTEM UI
+========================================================= */
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+text-align:center;
+}
+
+.system-label{
+position:absolute;
+top:30px;
+font-size:12px;
+letter-spacing:4px;
+color:#777;
+border:1px solid #333;
+padding:6px 12px;
+}
+
+.hero-box{
+border:1px solid rgba(255,255,255,0.2);
+padding:50px 40px;
+background:rgba(255,255,255,0.02);
+backdrop-filter:blur(8px);
+}
+
+.hero h1{
+font-family:'Orbitron',sans-serif;
+font-size:64px;
+letter-spacing:10px;
+}
+
+.hero p{
+margin-top:18px;
+font-size:14px;
+color:#bdbdbd;
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+section{
+padding:120px 10%;
+}
+
+.fade-up{
+opacity:0;
+transform:translateY(40px);
+transition:0.8s ease;
+}
+
+.fade-up.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.title{
+font-size:28px;
+margin-bottom:40px;
+letter-spacing:3px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+.card{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:14px;
+padding:20px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border:1px solid rgba(255,255,255,0.25);
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+.about-grid,.fav-grid,.music-grid{
+display:grid;
+gap:18px;
+}
+
+.about-grid,.fav-grid{
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+.music-grid{
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+
+/* =========================================================
+   SKILL SYSTEM
+========================================================= */
+.skill-box{margin-bottom:18px;}
+
+.skill-label{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+margin-bottom:6px;
+}
+
+.bar{
+height:8px;
+background:#1c1c1c;
+border:1px solid #444;
+overflow:hidden;
+}
+
+.bar-fill{
+height:100%;
+background:#fff;
+width:0%;
+transition:1.8s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* =========================================================
+   MUSIC CD STYLE
+========================================================= */
+.cd{
+display:flex;
+align-items:center;
+gap:15px;
+padding:18px;
+}
+
+.disc{
+width:52px;
+height:52px;
+border-radius:50%;
+border:2px solid #fff;
+position:relative;
+}
+
+.disc::after{
+content:"";
+position:absolute;
+width:10px;
+height:10px;
+background:#fff;
+border-radius:50%;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.song{
+font-size:13px;
+color:#ddd;
+line-height:1.5;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer{
+text-align:center;
+padding:50px;
+font-size:12px;
+color:#777;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(max-width:768px){
+.hero h1{font-size:38px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="bg"></div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="system-label">SYSTEM BOOT / PROFILE LOAD</div>
+
+<div class="hero-box">
+<h1 id="name"></h1>
+<p id="typing"></p>
+</div>
+</div>
+
+<!-- PROFILE -->
+<section class="fade-up">
+<div class="title">PROFILE DATA</div>
+
+<div class="about-grid">
+
+<div class="card"><h3>이름</h3><p>노이안</p></div>
+<div class="card"><h3>관심 분야</h3><p>음악</p></div>
+<div class="card"><h3>취미</h3><p>감상 / 그림 / 영화</p></div>
+<div class="card"><h3>좋아하는 과목</h3><p>일본어 / 수학 / 국어</p></div>
+<div class="card"><h3>강점</h3><p>공감 / 정리</p></div>
+<div class="card"><h3>목표</h3><p>아이들을 돕는 사람</p></div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="fade-up">
+<div class="title">SKILL STATUS</div>
+
+<div class="skill-box"><div class="skill-label"><span>공감</span><span>90%</span></div><div class="bar"><div class="bar-fill" data="90%"></div></div></div>
+<div class="skill-box"><div class="skill-label"><span>정리</span><span>85%</span></div><div class="bar"><div class="bar-fill" data="85%"></div></div></div>
+<div class="skill-box"><div class="skill-label"><span>창의력</span><span>80%</span></div><div class="bar"><div class="bar-fill" data="80%"></div></div></div>
+<div class="skill-box"><div class="skill-label"><span>집중</span><span>75%</span></div><div class="bar"><div class="bar-fill" data="75%"></div></div></div>
+
+</section>
+
+<!-- MUSIC -->
+<section class="fade-up">
+<div class="title">MUSIC ARCHIVE</div>
+
+<div class="music-grid">
+
+<div class="card cd">
+<div class="disc"></div>
+<div class="song">카가미네 렌<br>우견의 나비</div>
+</div>
+
+<div class="card cd">
+<div class="disc"></div>
+<div class="song">하츠네 미쿠<br>사랑색병동</div>
+</div>
+
+<div class="card cd">
+<div class="disc"></div>
+<div class="song">카가미네 린<br>테러</div>
+</div>
+
+</div>
+</section>
+
+<!-- FAVORITES -->
+<section class="fade-up">
+<div class="title">FAVORITES</div>
+
+<div class="fav-grid">
+<div class="card">🎧 음악</div>
+<div class="card">🎨 그림</div>
+<div class="card">🎬 영화</div>
+<div class="card">📚 일본어</div>
+<div class="card">📐 수학</div>
+<div class="card">📖 국어</div>
+</div>
+</section>
+
+<!-- DREAM -->
+<section class="fade-up">
+<div class="title">DREAM</div>
+<div class="card">
+아이들에게 도움을 줄 수 있는 사람이 되고 싶다.<br>
+누군가에게 실제로 힘이 되는 존재.
+</div>
+</section>
+
+<!-- GOAL -->
+<section class="fade-up">
+<div class="title">GOAL</div>
+<div class="card">
+내 목표는 단순히 좋은 사람이 되는 것이 아니라,<br>
+실제로 누군가의 삶에 도움이 되는 행동을 하는 사람으로 성장하는 것.<br><br>
+작은 실천이라도 꾸준히 이어가는 것이 중요하다.
+</div>
+</section>
+
+<!-- QUOTE -->
+<section class="fade-up">
+<div class="card" style="text-align:center;font-size:20px;line-height:1.8;">
+“동기 따위는 이제 관계 없어. 뭐가 됐던... 살인따위는 이제 하게 두지 않아. 살인따위는... 내가 절대로 용서하지 않아.”
+<br><br>
+-七海 千秋
+</div>
+</section>
+
+<footer>
+Made with AI & My Imagination
+</footer>
+
+<script>
+
+/* HERO TYPE */
+const nameText="노이안";
+let i=0;
+function type(){
+if(i<nameText.length){
+document.getElementById("name").innerHTML+=nameText[i++];
+setTimeout(type,150);
+}}
+type();
+
+const intro="loading profile data... constructing identity map...";
+let j=0;
+function type2(){
+if(j<intro.length){
+document.getElementById("typing").innerHTML+=intro[j++];
+setTimeout(type2,30);
+}}
+type2();
+
+/* BACKGROUND */
+const bg=document.getElementById("bg");
+
+for(let k=0;k<45;k++){
+let c=document.createElement("div");
+c.className="circle";
+
+let size=Math.random()*70+15;
+
+c.style.width=size+"px";
+c.style.height=size+"px";
+c.style.left=Math.random()*100+"%";
+c.style.top=Math.random()*100+"%";
+c.style.animationDuration=(Math.random()*15+10)+"s";
+
+bg.appendChild(c);
+}
+
+/* SCROLL ANIMATION + SKILLS */
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+
+entry.target.querySelectorAll(".bar-fill").forEach(bar=>{
+bar.style.width=bar.getAttribute("data");
+});
+}
+});
+},{threshold:0.25});
+
+document.querySelectorAll(".fade-up").forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
